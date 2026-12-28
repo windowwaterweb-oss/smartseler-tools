@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트스토어 마진·정산 1분 계산기 | 스마트셀러 도구</title>
+<meta name="description" content="스마트스토어 판매가·원가·수수료·배송비·쿠폰을 넣으면 순이익, 마진율, 손익분기 판매가를 바로 계산합니다. 정산 누락 체크리스트와 1월 부가세 준비 자료도 함께 확인하세요.">
+<meta property="og:title" content="스마트스토어 마진·정산 1분 계산기">
+<meta property="og:description" content="수수료·배송비·쿠폰·적립금을 넣으면 순이익·마진율·손익분기 판매가를 바로 계산합니다. 정산 누락 체크리스트·부가세 준비 자료 포함.">
+<meta property="og:type" content="website">
+<style>
+  :root { --navy:#0b1b3a; --navy2:#123263; --mint:#5ef2b0; --mint-dark:#0e9a66; --ink:#17223a; --muted:#5c6b84; --line:#dfe7f3; --bg:#f4f7fc; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif; color: var(--ink); background: #fff; line-height: 1.55; word-break: keep-all; }
+  a { color: #113a7c; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d4360 100%); color: #fff; padding: 40px 0 56px; }
+  .badge { display: inline-block; font-size: 13px; color: #cfe0ff; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); border-radius: 99px; padding: 6px 14px; }
+  h1 { margin-top: 18px; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.25; letter-spacing: -1px; }
+  h1 em { font-style: normal; color: var(--mint); }
+  .sub { margin-top: 12px; font-size: clamp(15px, 1.7vw, 18px); color: #c9d8f2; max-width: 720px; }
+  .hero-notes { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 13px; color: #0b1b3a; background: var(--mint); border-radius: 99px; padding: 6px 12px; font-weight: 700; }
+  main { padding: 28px 0 60px; background: var(--bg); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; margin-top: 20px; box-shadow: 0 4px 18px rgba(16,38,77,.05); }
+  .card h2 { font-size: 21px; letter-spacing: -.4px; color: #10264d; }
+  .card .lead { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+  .calc-grid { margin-top: 18px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+  @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .fields { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 13px; color: #3b4a63; font-weight: 700; }
+  label.f span { display: block; font-weight: 400; color: #7a89a1; font-size: 11.5px; margin-bottom: 5px; }
+  input[type=number] { width: 100%; margin-top: 5px; padding: 10px 12px; font-size: 16px; border: 1.5px solid #cbd7ea; border-radius: 10px; background: #fbfcff; color: #10264d; font-weight: 700; }
+  input[type=number]:focus { outline: none; border-color: var(--mint-dark); background: #fff; }
+  .full { grid-column: 1 / -1; }
+  .result { background: linear-gradient(150deg, #10264d, #173f7a); border-radius: 16px; padding: 20px; color: #fff; }
+  .result .row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #c9d8f2; }
+  .result .row:last-of-type { border-bottom: none; }
+  .result .row b { font-size: 20px; color: #fff; letter-spacing: -.3px; }
+  .result .row big { font-size: 27px; font-weight: 800; color: var(--mint); }
+  .status { margin-top: 10px; display: inline-block; border-radius: 99px; padding: 7px 14px; font-size: 13.5px; font-weight: 800; }
+  .st-ok { background: #dff8ea; color: #0b6e4a; }
+  .st-warn { background: #fff4d9; color: #8a5a00; }
+  .st-bad { background: #ffe4de; color: #a32a15; }
+  .result .fine { margin-top: 10px; font-size: 11.5px; color: #9fb6da; line-height: 1.5; }
+  .checklist { list-style: none; margin-top: 12px; }
+  .checklist li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #e3eaf5; font-size: 14.5px; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist .box { flex: none; width: 18px; height: 18px; border: 1.5px solid #7f96b8; border-radius: 4px; margin-top: 2px; }
+  .checklist b { color: #10264d; }
+  .checklist small { display: block; color: var(--muted); font-size: 12.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 780px) { .two { grid-template-columns: 1fr; } }
+  .offer { border: 1.5px solid #10264d; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .offer .top { background: #10264d; color: var(--mint); font-size: 12.5px; font-weight: 800; letter-spacing: .4px; padding: 10px 18px; }
+  .offer .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .offer h3 { font-size: 17.5px; color: #10264d; letter-spacing: -.3px; }
+  .offer .price { font-size: 15px; font-weight: 800; color: var(--mint-dark); }
+  .offer .price s { color: #8b98ad; font-weight: 400; margin-right: 6px; }
+  .offer p { font-size: 13.5px; color: #42516b; }
+  .offer .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .offer .tag { font-size: 12px; background: #eef4ff; border: 1px solid #cfddf5; color: #24406e; border-radius: 99px; padding: 3px 10px; }
+  .btn { display: inline-block; text-align: center; margin-top: auto; background: var(--mint); color: #0b1b3a; font-weight: 800; text-decoration: none; padding: 13px 16px; border-radius: 12px; font-size: 15px; }
+  .btn.outline { background: #fff; border: 1.5px solid #10264d; color: #10264d; }
+  .note { font-size: 12px; color: #7a89a1; }
+  .vat { margin-top: 10px; font-size: 14px; color: #33425c; }
+  .vat li { margin-left: 18px; padding: 3px 0; }
+  footer { background: #0b1b3a; color: #9fb6da; padding: 28px 0 40px; font-size: 12.5px; line-height: 1.7; }
+  footer b { color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #10264d; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">스마트셀러 도구 · 무료 실무 도구</span>
+    <h1>스마트스토어 <em>마진·정산 1분 계산기</em></h1>
+    <p class="sub">판매가·원가·수수료·배송비·쿠폰을 넣으면 순이익, 마진율, 손익분기 판매가를 바로 보여 드립니다. 입력값은 브라우저에서만 계산되고 저장·전송되지 않습니다.</p>
+    <div class="hero-notes">
+      <span class="pill">무료 · 회원가입 없음</span>
+      <span class="pill">정산 누락 12항목 체크리스트</span>
+      <span class="pill">2027년 1월 부가세 준비</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" id="calc">
+      <h2>1분 마진 계산기</h2>
+      <p class="lead">수수료율 기본값은 예시(채널 3% · 결제 2% · 광고 5%)입니다. 계약서·정산서의 실제 요율로 바꿔 주세요.</p>
+      <div class="calc-grid">
+        <div class="fields">
+          <label class="f full"><span>판매가 (부가세 포함 · 원)</span><input id="price" type="number" min="0" step="100" value="18900" inputmode="numeric"></label>
+          <label class="f"><span>원가 (원)</span><input id="cost" type="number" min="0" step="100" value="9800" inputmode="numeric"></label>
+          <label class="f"><span>포장·배송비 (원)</span><input id="ship" type="number" min="0" step="100" value="3000" inputmode="numeric"></label>
+          <label class="f"><span>채널 수수료율 (%)</span><input id="fee1" type="number" min="0" step="0.1" value="3" inputmode="decimal"></label>
+          <label class="f"><span>결제 수수료율 (%)</span><input id="fee2" type="number" min="0" step="0.1" value="2" inputmode="decimal"></label>
+          <label class="f"><span>광고비율 (%)</span><input id="ad" type="number" min="0" step="0.1" value="5" inputmode="decimal"></label>
+          <label class="f"><span>내가 부담한 할인·쿠폰 (원)</span><input id="disc" type="number" min="0" step="100" value="0" inputmode="numeric"></label>
+          <label class="f"><span>목표 마진율 (%)</span><input id="target" type="number" min="0" step="1" value="20" inputmode="decimal"></label>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="row"><span>공급가액 참고 (판매가 ÷ 1.1)</span><b id="supply">—</b></div>
+          <div class="row"><span>순이익</span><big id="net">—</big></div>
+          <div class="row"><span>마진율</span><b id="margin">—</b></div>
+          <div class="row"><span>손익분기 판매가</span><b id="be">—</b></div>
+          <div class="row"><span>목표마진 판매가</span><b id="tp">—</b></div>
+          <div id="status" class="status st-ok">—</div>
+          <p class="fine">수수료·광고비는 판매가 기준, 할인·쿠폰은 입력한 내 부담 금액 그대로 계산합니다. 부가세 신고·매입세액 공제는 별도입니다. 이 계산기는 일반 실무 참고용이며 세무 자문이 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>정산·마진 누락, 어디서 새는지 6가지만 먼저 확인하세요</h2>
+      <p class="lead">12항목 전체와 공식 3줄, 부가세 준비 8가지는 2쪽 PDF 체크리스트에 정리해 두었습니다.</p>
+      <ul class="checklist">
+        <li><span class="box"></span><span><b>채널 수수료</b> — 계약·정산서의 실제 요율로 뺐나요?<small>스마트스토어 매출연동 등 채널별 요율 확인</small></span></li>
+        <li><span class="box"></span><span><b>결제·매입대행 수수료(PG)</b> — 채널 수수료와 따로 계산했나요?<small>결제 수수료는 별도 항목</small></span></li>
+        <li><span class="box"></span><span><b>내가 부담한 쿠폰·할인</b> — 쿠폰·즉시할인 중 내 몫만 비용으로 잡았나요?<small>플랫폼 부담 할인은 매출 차감과 구분</small></span></li>
+        <li><span class="box"></span><span><b>적립금·포인트·리뷰 리워드</b> — 지급·차감액을 순이익에 반영했나요?<small>지급 시점과 차감 조건 확인</small></span></li>
+        <li><span class="box"></span><span><b>내가 부담한 배송비</b> — 무료배송·묶음배송·도서산간 추가비까지 포함인가요?<small>실제로 내 통장에서 나간 배송비 기준</small></span></li>
+        <li><span class="box"></span><span><b>포장비</b> — 박스·완충재·라벨·테이프 등 실비를 넣었나요?<small>주문 1건당 평균값으로 계산</small></span></li>
+      </ul>
+    </section>
+
+    <div class="two" style="margin-top:20px;">
+      <section class="card" style="margin-top:0;">
+        <h2>2027년 1월 부가세 신고 전, 이 3가지는 먼저 모으세요</h2>
+        <ul class="vat">
+          <li><b>7~12월 정산서·매출 내역</b> — 판매채널별 매출 합계</li>
+          <li><b>매입 증빙</b> — 포장재·택배비·광고비 영수증·세금계산서</li>
+          <li><b>취소·환불·반품 내역</b> — 매출에서 차감할 건</li>
+        </ul>
+        <p class="note" style="margin-top:10px;">일반과세 사업자 2026년 2기 확정신고는 2027년 1월 1일~25일 기준입니다. 세무대리인 신고·개별 사정에 따라 다를 수 있으니 홈택스·관할 세무서에서 확인하세요. 일반 실무 참고용이며 세무 자문·신고 대행이 아닙니다.</p>
+      </section>
+      <section class="card" style="margin-top:0;">
+        <h2>자주 하는 질문</h2>
+        <p class="note" style="margin-top:8px;"><b>Q. 입력한 숫자가 저장되나요?</b><br>아니요. 계산은 이 브라우저 안에서만 되고 어디에도 전송·저장되지 않습니다.</p>
+        <p class="note" style="margin-top:8px;"><b>Q. 수수료율은 얼마를 넣어야 하나요?</b><br>계약·정산서에 적힌 실제 요율을 넣으세요. 기본값은 예시입니다.</p>
+        <p class="note" style="margin-top:8px;"><b>Q. 부가세도 계산해 주나요?</b><br>공급가액(판매가 ÷ 1.1)만 참고용으로 보여 드립니다. 신고·납부는 홈택스 또는 세무대리인에서 확인하세요.</p>
+      </section>
+    </div>
+
+    <h2 style="margin-top:34px; font-size:22px; color:#10264d; letter-spacing:-.4px;">더 자세히 확인하고 싶다면</h2>
+    <div class="two" style="margin-top:14px;">
+      <section class="offer">
+        <div class="top">PDF 2쪽 · 결제 즉시 자동 발송</div>
+        <div class="body">
+          <h3>스마트스토어 정산·마진 누락 1장 체크리스트 (2026 연말·부가세 대비)</h3>
+          <div class="price"><s>정가 4,900원</s>런칭가 1,900원 · 61% 할인 · 부가세 포함</div>
+          <p>12항목 누락 점검표 + 마진율 계산 공식 3줄 + 부가세 신고 전 챙길 자료 8가지. 인쇄해서 책상에 두고 체크하세요.</p>
+          <div class="tags"><span class="tag">점검 12항목</span><span class="tag">공식 3줄</span><span class="tag">부가세 자료 8가지</span><span class="tag">PDF 2쪽</span></div>
+          <a class="btn" href="https://www.latpeed.com/products/gAXtI?utm_source=hub&utm_medium=organic&utm_campaign=track5" target="_blank" rel="noopener">1,900원 체크리스트 보기 →</a>
+          <p class="note">할인 기간 2026-12-28 ~ 2027-01-10 · 이후 정가 4,900원 · 일반 실무 참고용 · 세무 자문 아님</p>
+        </div>
+      </section>
+      <section class="offer">
+        <div class="top">엑셀(.xlsx) · 시트 7개 · 수식 338개</div>
+        <div class="body">
+          <h3>스마트스토어 마진·정산 누락·부가세 자동 점검 엑셀</h3>
+          <div class="price"><s>정가 29,000원</s>런칭가 14,000원 · 52% 할인 · 부가세 포함</div>
+          <p>상품 마진표 · 주문별 정산 점검 · 부가세 월 결산 · 오류·누락 점검 11항목 · 요약 대시보드. 상품 12개·주문 22건·월 6개월 기본 범위(행 복사로 확장, 합계 수식 범위는 직접 넓히기).</p>
+          <div class="tags"><span class="tag">시트 7개</span><span class="tag">수식 338개</span><span class="tag">상품 12개·주문 22건</span><span class="tag">엑셀 2016 이상</span></div>
+          <a class="btn outline" href="https://www.latpeed.com/products/bOVSX?utm_source=hub&utm_medium=organic&utm_campaign=track5" target="_blank" rel="noopener">14,000원 엑셀 워크북 보기 →</a>
+          <p class="note">할인 기간 2026-12-28 ~ 2027-01-10 · 일반 실무 참고용 계산 시트 · 세무사 자문·신고 대행 아님</p>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>스마트셀러 도구</b> · 스마트스토어 셀러 실무용 체크리스트·계산 도구</p>
+    <p>이 페이지의 계산기와 상품은 일반 실무 참고용이며 세무 자문·세무 신고 대행이 아닙니다. 수수료율·할인 부담 주체·배송비 부담은 판매 계약과 정산서에 따라 다릅니다. 세금·신고·환불은 세무대리인 또는 홈택스에서 확인하세요. 입력값은 브라우저 밖으로 전송·저장되지 않습니다.</p>
+    <p>© 2026 스마트셀러 도구</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+(function () {
+  var ids = ['price','cost','ship','fee1','fee2','ad','disc','target'];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  function num(id) { var v = parseFloat(el[id].value); return isFinite(v) ? v : 0; }
+  function calc() {
+    var price = Math.max(0, num('price'));
+    var cost = Math.max(0, num('cost'));
+    var ship = Math.max(0, num('ship'));
+    var r1 = Math.max(0, num('fee1')) / 100;
+    var r2 = Math.max(0, num('fee2')) / 100;
+    var ra = Math.max(0, num('ad')) / 100;
+    var disc = Math.max(0, num('disc'));
+    var target = Math.max(0, num('target')) / 100;
+    var rateSum = r1 + r2 + ra;
+    var feeAmt = price * (r1 + r2);
+    var adAmt = price * ra;
+    var net = price - feeAmt - adAmt - disc - ship - cost;
+    var margin = price > 0 ? (net / price) * 100 : 0;
+    document.getElementById('supply').textContent = won(price / 1.1);
+    document.getElementById('net').textContent = won(net);
+    document.getElementById('margin').textContent = margin.toFixed(1) + '%';
+    var beEl = document.getElementById('be');
+    var tpEl = document.getElementById('tp');
+    if (rateSum >= 1) { beEl.textContent = '요율 합계 100% 이상 — 계산 불가'; } else { beEl.textContent = won((cost + ship) / (1 - rateSum)); }
+    if (rateSum + target >= 1) { tpEl.textContent = '요율 합계 100% 이상 — 계산 불가'; } else { tpEl.textContent = won((cost + ship) / (1 - rateSum - target)); }
+    var st = document.getElementById('status');
+    if (net < 0) { st.className = 'status st-bad'; st.textContent = '적자 — 가격 인상·원가 재협상·판매 중단을 검토하세요'; }
+    else if (margin < target * 100) { st.className = 'status st-warn'; st.textContent = '주의 — 목표 마진율(' + (target * 100).toFixed(0) + '%)에 못 미칩니다'; }
+    else { st.className = 'status st-ok'; st.textContent = '양호 — 목표 마진율 이상입니다'; }
+  }
+  ids.forEach(function (id) { el[id].addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
