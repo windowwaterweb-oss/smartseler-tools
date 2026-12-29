@@ -72,7 +72,8 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #10264d; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .toast.show { opacity: 1; }
 
-  .toolgrid { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .toolgrid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .toolgrid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 700px) { .toolgrid { grid-template-columns: 1fr; } }
   .tool { display: block; text-decoration: none; border: 1px solid #cfddf5; background: #f7fbff; border-radius: 14px; padding: 14px 16px; color: #1b2c49; }
   .tool:hover { border-color: #10264d; background: #eef6ff; }
@@ -195,6 +196,11 @@
         <a class="tool" href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">
           <b>2026년 귀속 연말정산 간이 계산기</b>
           <span>고향사랑기부금 세액공제(10만 이하 100% / 10만~20만 44% / 20만 초과 16.5%) · 보육수당 비과세 · 2017년생 자녀세액공제 체크. 2027년 1~2월 제출용.</span>
+          <span class="go">무료 계산기 열기 →</span>
+        </a>
+        <a class="tool" href="https://windowwaterweb-oss.github.io/parcel-box-calc/">
+          <b>택배 부피무게·박스 규격 계산기</b>
+          <span>가로·세로·높이·실무게만 넣으면 세 변 합, 국내 규격 구간, 부피무게(÷5000·÷6000), 적용 과금무게, 완충 포함 권장 박스, 우체국 1~5호 프리셋과 규격 메모 복사까지.</span>
           <span class="go">무료 계산기 열기 →</span>
         </a>
       </div>
