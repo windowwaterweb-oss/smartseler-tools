@@ -71,6 +71,14 @@
   footer b { color: #fff; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #10264d; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .toast.show { opacity: 1; }
+
+  .toolgrid { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .toolgrid { grid-template-columns: 1fr; } }
+  .tool { display: block; text-decoration: none; border: 1px solid #cfddf5; background: #f7fbff; border-radius: 14px; padding: 14px 16px; color: #1b2c49; }
+  .tool:hover { border-color: #10264d; background: #eef6ff; }
+  .tool b { display: block; font-size: 16px; color: #10264d; letter-spacing: -.2px; }
+  .tool span { display: block; margin-top: 4px; font-size: 13px; color: #42516b; line-height: 1.5; }
+  .tool .go { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: var(--mint-dark); }
 </style>
 </head>
 <body>
@@ -173,6 +181,24 @@
         </div>
       </section>
     </div>
+
+
+    <section class="card" id="free-tools" style="margin-top:24px;">
+      <h2>무료 도구 모음 — 다른 스마트셀러 도구</h2>
+      <p class="lead">회원가입 없이 브라우저에서 바로 쓰는 무료 계산기입니다. 셀러 실무에 필요한 다른 도구도 함께 확인하세요.</p>
+      <div class="toolgrid">
+        <a class="tool" href="https://windowwaterweb-oss.github.io/print-dpi-calc/">
+          <b>인쇄·현수막 DPI·재단선(도련) 계산기</b>
+          <span>명함 90×50 · 전단지 A4/A5 · 포스터 A3/A2 · X배너 600×1800 · 현수막 5000×900 · 스티커 50×50 · 패키지 전개도. 규격별 완성/작업 px·안전 영역·도련 미리보기와 인쇄소 주문 메모 복사.</span>
+          <span class="go">무료 계산기 열기 →</span>
+        </a>
+        <a class="tool" href="https://windowwaterweb-oss.github.io/yearend-tax-calc/">
+          <b>2026년 귀속 연말정산 간이 계산기</b>
+          <span>고향사랑기부금 세액공제(10만 이하 100% / 10만~20만 44% / 20만 초과 16.5%) · 보육수당 비과세 · 2017년생 자녀세액공제 체크. 2027년 1~2월 제출용.</span>
+          <span class="go">무료 계산기 열기 →</span>
+        </a>
+      </div>
+    </section>
 
   </div>
 </main>
